@@ -13,4 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AdventOfCode.Shared\AdventOfCode.Shared.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Days\Day11Group\" />
+  </ItemGroup>
 </Project>
