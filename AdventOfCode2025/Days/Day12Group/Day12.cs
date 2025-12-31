@@ -14,12 +14,9 @@ public class Day12(IFileImporter fileImporter) : Day(fileImporter)
     {
         var (shapes, areas) = ParseInput(input);
 
-        var valid = new List<Area>();
-
-        foreach (var area in areas)
-        {
-            var totalSurface = (long)(area.Width * area.Height);
-            var totalRequiredPackages = shapes
+        return areas.Count(area =>
+            area.Width * area.Height
+            >= shapes
                 .Select(
                     (shape, index) =>
                     {
@@ -27,14 +24,8 @@ public class Day12(IFileImporter fileImporter) : Day(fileImporter)
                         return (long)(shapeSurface * area.RequiredPackages[index]);
                     }
                 )
-                .Sum();
-
-            if (totalSurface >= totalRequiredPackages)
-            {
-                valid.Add(area);
-            }
-        }
-        return valid.Count;
+                .Sum()
+        );
     }
 
     protected override long ProcessPartTwo(string[] input)
