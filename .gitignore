@@ -350,8 +350,5 @@ MigrationBackup/
 .ionide/
 
 # Advent of Code inputs (personalized, should not be shared)
-**/Inputs/
-**/inputs/
-**/input.txt
-**/input_*.txt
-**/input-*.txt
+**/[Ii]nputs/
+**/[Ii]nput*.txt
