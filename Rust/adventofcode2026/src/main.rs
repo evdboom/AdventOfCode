@@ -96,7 +96,7 @@ fn run_part(
     part: u8,
     input: &[String],
     runs: NonZeroU32,
-    mut solve: impl FnMut(&[String]) -> Result<i64, String>,
+    mut solve: impl FnMut(&[String]) -> Result<usize, String>,
     output: &mut impl Write,
 ) -> Result<(), String> {
     let mut answer = 0;

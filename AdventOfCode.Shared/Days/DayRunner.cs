@@ -1,4 +1,5 @@
 ﻿using AdventOfCode.Shared.Enums;
+using AdventOfCode.Shared.Extensions;
 using AdventOfCode.Shared.Services;
 
 namespace AdventOfCode.Shared.Days
@@ -156,11 +157,11 @@ namespace AdventOfCode.Shared.Days
                     $"The answer for day {day.DayNumber}, part {part} is: {answered}"
                 );
 
-                var avg = Math.Round(durations.Average());
+                var avg = (long)Math.Round(durations.Average());
                 var message =
                     runs > 1
-                        ? $"Processing took an average of {avg} µs over {runs} runs (min {durations.Min()} µs, max {durations.Max()} µs)"
-                        : $"Processing took {durations[0]} µs";
+                        ? $"Processing took an average of {avg.ToDurationString()} over {runs} runs (min {durations.Min().ToDurationString()}, max {durations.Max().ToDurationString()})"
+                        : $"Processing took {durations[0].ToDurationString()}";
                 _writer.WriteLine(message);
             }
             catch (NotImplementedException)

@@ -1,8 +1,8 @@
 use std::collections::HashMap;
 
-pub fn part_one(input: &[String]) -> Result<i64, String> {    
+pub fn part_one(input: &[String]) -> Result<usize, String> {    
     let mut ids = HashMap::new();
-    for id in input.iter().map(|part| part.parse::<i64>().expect("Invalid number")) {
+    for id in input.iter().map(|part| part.parse::<usize>().expect("Invalid number")) {
         *ids.entry(id).or_insert(0) += 1;
     }
 
@@ -17,9 +17,9 @@ pub fn part_one(input: &[String]) -> Result<i64, String> {
         .product())
 }
 
-pub fn part_two(input: &[String]) -> Result<i64, String> {
+pub fn part_two(input: &[String]) -> Result<usize, String> {
     let mut ids = HashMap::new();
-    for id in input.iter().map(|part| part.parse::<i64>().expect("Invalid number")) {
+    for id in input.iter().map(|part| part.parse::<usize>().expect("Invalid number")) {
         *ids.entry(id).or_insert(0) += 1;
     }
 

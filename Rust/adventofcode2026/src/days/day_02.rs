@@ -1,8 +1,8 @@
-pub fn part_one(_input: &[String]) -> Result<i64, String> {    
+pub fn part_one(_input: &[String]) -> Result<usize, String> {    
     todo!("not yet implemented")
 }
 
-pub fn part_two(_input: &[String]) -> Result<i64, String> {
+pub fn part_two(_input: &[String]) -> Result<usize, String> {
     todo!("not yet implemented")
 }
 
