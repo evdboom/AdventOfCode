@@ -132,6 +132,20 @@ namespace AdventOfCode.Shared.Days
             _writer.NewLine();
         }
 
+        private static long Median(List<long> durations)
+        {
+            var ordered = durations.Order().ToArray();
+            var middle = ordered.Length / 2;
+            if (ordered.Length % 2 != 0)
+            {
+                return ordered[middle];
+            }
+
+            var lowerMiddle = ordered[middle - 1];
+            var upperMiddle = ordered[middle];
+            return lowerMiddle + (upperMiddle - lowerMiddle) / 2;
+        }
+
         private async Task ProcessPartAsync(IDay day, Part part, int runs)
         {
             try
@@ -160,7 +174,7 @@ namespace AdventOfCode.Shared.Days
                 var avg = (long)Math.Round(durations.Average());
                 var message =
                     runs > 1
-                        ? $"Processing took an average of {avg.ToDurationString()} over {runs} runs (min {durations.Min().ToDurationString()}, max {durations.Max().ToDurationString()})"
+                        ? $"Processing took an average of {avg.ToDurationString()}, median {Median(durations).ToDurationString()} over {runs} runs (min {durations.Min().ToDurationString()}, max {durations.Max().ToDurationString()})"
                         : $"Processing took {durations[0].ToDurationString()}";
                 _writer.WriteLine(message);
             }

@@ -1,4 +1,4 @@
-pub fn part_one(_input: &[String]) -> Result<usize, String> {    
+pub fn part_one(_input: &[String]) -> Result<usize, String> {
     todo!("not yet implemented")
 }
 
@@ -25,6 +25,4 @@ mod tests {
         let expected = 0; // Replace with the puzzle's example answer.
         assert_eq!(part_two(&input).unwrap(), expected);
     }
-
-
 }

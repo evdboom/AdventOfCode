@@ -100,25 +100,24 @@ fn run_part(
     output: &mut impl Write,
 ) -> Result<(), String> {
     let mut answer = 0;
-    let mut total = Duration::ZERO;
-    let mut min = Duration::MAX;
-    let mut max = Duration::ZERO;
+    let mut timings = Vec::with_capacity(runs.get() as usize);
 
     for _ in 0..runs.get() {
         let start = Instant::now();
         answer = black_box(solve(black_box(input))?);
-        let elapsed = start.elapsed();
-        total += elapsed;
-        min = min.min(elapsed);
-        max = max.max(elapsed);
+        timings.push(start.elapsed());
     }
 
+    let total: Duration = timings.iter().sum();
     if runs.get() == 1 {
         writeln!(output, "Part {part}: {answer}, took {total:?}")
     } else {
+        let min = timings.iter().min().copied().unwrap_or_default();
+        let max = timings.iter().max().copied().unwrap_or_default();
+        let median = median(&mut timings);
         writeln!(
             output,
-            "Part {part}: {answer}, average {:?} over {runs} runs (min {min:?}, max {max:?})",
+            "Part {part}: {answer}, average {:?}, median {median:?} over {runs} runs (min {min:?}, max {max:?})",
             total / runs.get()
         )
     }
@@ -127,9 +126,44 @@ fn run_part(
     Ok(())
 }
 
+/// Reorders `timings` in place. With an even count, averages the two middle values.
+fn median(timings: &mut [Duration]) -> Duration {
+    if timings.is_empty() {
+        return Duration::ZERO;
+    }
+    let len = timings.len();
+    let middle = len / 2;
+    let (lower, upper_middle, _) = timings.select_nth_unstable(middle);
+    let upper_middle = *upper_middle;
+    if len % 2 == 1 {
+        upper_middle
+    } else {
+        // After selection, everything left of `middle` is <= it, so the lower middle is their max.
+        let lower_middle = lower.iter().max().copied().unwrap_or(upper_middle);
+        (lower_middle + upper_middle) / 2
+    }
+}
+
 #[cfg(test)]
 mod runner_tests {
     use super::*;
+
+    #[test]
+    fn median_ignores_outliers_and_averages_even_counts() {
+        let micros = |values: &[u64]| -> Vec<Duration> {
+            values.iter().map(|&v| Duration::from_micros(v)).collect()
+        };
+        assert_eq!(
+            median(&mut micros(&[30, 600, 31, 29, 32])),
+            Duration::from_micros(31)
+        );
+        assert_eq!(
+            median(&mut micros(&[40, 30, 500, 20])),
+            Duration::from_micros(35)
+        );
+        assert_eq!(median(&mut micros(&[7])), Duration::from_micros(7));
+        assert_eq!(median(&mut []), Duration::ZERO);
+    }
 
     #[test]
     fn selects_single_runs_and_case_insensitive_loops() {
@@ -192,6 +226,7 @@ mod runner_tests {
             assert_eq!(calls, 100);
             let output = String::from_utf8(output).unwrap();
             assert!(output.starts_with(&format!("Part {part}: 100, average ")));
+            assert!(output.contains(", median "));
             assert!(output.contains(" over 100 runs (min "));
             assert!(output.contains(", max "));
         }
