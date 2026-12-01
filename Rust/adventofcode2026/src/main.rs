@@ -17,7 +17,7 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
-    print!("Enter a day (1-25): ");
+    print!("Enter a day (1-12): ");
     io::stdout()
         .flush()
         .map_err(|error| format!("Could not display the prompt: {error}"))?;
@@ -29,7 +29,7 @@ fn run() -> Result<(), String> {
     let day: u8 = answer
         .trim()
         .parse()
-        .map_err(|_| "Enter a day number between 1 and 25.".to_string())?;
+        .map_err(|_| "Enter a day number between 1 and 12.".to_string())?;
     let puzzle = days::get(day)?;
 
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))

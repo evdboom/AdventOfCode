@@ -16,8 +16,8 @@ pub fn get(day: u8) -> Result<Day, String> {
             part_one: day_02::part_one,
             part_two: day_02::part_two,
         }),
-        _ if (1..=25).contains(&day) => Err(format!("Day {day:02} has not been added yet.")),
-        _ => Err("Enter a day number between 1 and 25.".to_string()),
+        _ if (1..=12).contains(&day) => Err(format!("Day {day:02} has not been added yet.")),
+        _ => Err("Enter a day number between 1 and 12.".to_string()),
     }
 }
 
@@ -31,7 +31,7 @@ mod tests {
         for day in [0, 26, u8::MAX] {
             assert_eq!(
                 get(day).err().unwrap(),
-                "Enter a day number between 1 and 25."
+                "Enter a day number between 1 and 12."
             );
         }
     }
