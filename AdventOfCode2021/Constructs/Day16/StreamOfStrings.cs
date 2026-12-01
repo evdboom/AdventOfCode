@@ -1,12 +1,12 @@
 ﻿namespace AdventOfCode2021.Constructs.Day16
 {
-    public class StringStream
+    public class StreamOfStrings
     {
         private readonly string _binary;
 
         private int _position;
 
-        public StringStream(string binary)
+        public StreamOfStrings(string binary)
         {
             _binary = binary;
         }

@@ -1,6 +1,41 @@
 # AdventOfCode
 Advent of Code code
 
+## .NET runner and Native AOT
+
+Each year's executable references `AdventOfCode.Generators` as an analyzer.
+At build time, its incremental source generator finds concrete `IDay`
+implementations in that project and emits `GeneratedDays.Register` with
+explicit singleton constructor factories. `Runner.CreateRunner` accepts a
+registration callback instead of scanning the entry assembly with reflection.
+The namespace passed by `Program.cs` is matched exactly; subnamespaces are not
+included. Registrations are sorted by fully qualified type name.
+
+To add a day, add a concrete `Day` subclass in the year's `Days` namespace with
+one public constructor taking registered services (currently `IFileImporter`
+and optionally `IScreenWriter`). No registration list, attributes, or partial
+declarations are needed. Generic, inaccessible, or file-local day classes
+produce `AOCGEN001`; unsupported constructors produce `AOCGEN002`. Constructor
+parameters must be reference-type services passed by value. Additional service
+dependencies must also be registered in the callback or shared runner setup.
+
+All year executables enable Native AOT publishing. For example:
+
+```powershell
+dotnet publish .\AdventOfCode2026\AdventOfCode2026.csproj -c Release -r win-x64
+```
+
+On Windows, install Visual Studio's **Desktop development with C++** workload
+and a Windows SDK for native linking. Run the published executable from a
+directory containing `Inputs\Input01.txt` (and the other days' inputs).
+Review trim/AOT warnings when introducing new dependencies or puzzle code.
+
+To inspect generated code, expand the generator under the year project's
+Dependencies > Analyzers in Visual Studio, or build with
+`-p:EmitCompilerGeneratedFiles=true` and look under `obj\Debug\net11.0\generated`.
+Generator regression tests live in
+`AdventOfCode2026.Tests\DayRegistrationGeneratorTests.cs`.
+
 ## Rust 2026
 
 From `Rust\adventofcode2026`, run:

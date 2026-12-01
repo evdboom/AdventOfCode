@@ -1,16 +1,15 @@
-﻿using AdventOfCode.Shared.Days;
+﻿using System.Text;
+using AdventOfCode.Shared.Days;
 using AdventOfCode.Shared.Services;
 using AdventOfCode2021.Constructs.Day16;
 using AdventOfCode2021.Enums.Day16;
-using System.Text;
 
 namespace AdventOfCode2021.Days
 {
     public class Day16 : Day
     {
-        public Day16(IFileImporter importer) : base(importer)
-        {
-        }
+        public Day16(IFileImporter importer)
+            : base(importer) { }
 
         public override int DayNumber => 16;
 
@@ -28,14 +27,19 @@ namespace AdventOfCode2021.Days
 
         private Packet GetPacket(string[] input)
         {
-            var binary = string.Join(string.Empty, input[0]
-                .Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));
+            var binary = string.Join(
+                string.Empty,
+                input[0]
+                    .Select(c =>
+                        Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')
+                    )
+            );
 
-            var stream = new StringStream(binary);
+            var stream = new StreamOfStrings(binary);
             return ReadPacket(stream);
         }
 
-        private Packet ReadPacket(StringStream stream)
+        private Packet ReadPacket(StreamOfStrings stream)
         {
             var version = stream.ReadInt(Packet.VersionLength);
             var type = (PacketType)stream.ReadInt(Packet.TypeLength);
@@ -54,7 +58,7 @@ namespace AdventOfCode2021.Days
             return result;
         }
 
-        private void ReadOperator(Packet packet, StringStream stream)
+        private void ReadOperator(Packet packet, StreamOfStrings stream)
         {
             var type = stream.ReadString(1);
             var length = GetLength(type, stream);
@@ -78,14 +82,14 @@ namespace AdventOfCode2021.Days
             }
         }
 
-        private int GetLength(string type, StringStream stream)
+        private int GetLength(string type, StreamOfStrings stream)
         {
             return type == Packet.LengthTypeSize
                 ? stream.ReadInt(Packet.LengthTypeSizeLength)
                 : stream.ReadInt(Packet.LengthTypeCountLength);
         }
 
-        private void ReadLiteral(Packet currentPacket, StringStream stream)
+        private void ReadLiteral(Packet currentPacket, StreamOfStrings stream)
         {
             StringBuilder resultBuilder = new();
             var hasNext = true;
@@ -98,7 +102,7 @@ namespace AdventOfCode2021.Days
             currentPacket.LiteralValue = Convert.ToInt64(resultBuilder.ToString(), 2);
         }
 
-        private string ReadNext(StringStream stream, out bool hasNext)
+        private string ReadNext(StreamOfStrings stream, out bool hasNext)
         {
             var next = stream.ReadString(Packet.LiteralGroupLength);
 

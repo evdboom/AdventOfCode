@@ -1,7 +1,8 @@
-﻿using AdventOfCode.Shared.Services;
+﻿using AdventOfCode.Generated;
+using AdventOfCode.Shared.Services;
 using AdventOfCode2021.Days;
 
-var runner = Runner.CreateRunner(typeof(Day01).Namespace);
+var runner = Runner.CreateRunner(services => GeneratedDays.Register(services, typeof(Day01).Namespace));
 
 Console.WriteLine("Hello, Santa!");
 await runner.Run();

@@ -1,35 +1,21 @@
 ﻿using AdventOfCode.Shared.Days;
 using Microsoft.Extensions.DependencyInjection;
-using System.Reflection;
 
 namespace AdventOfCode.Shared.Services
 {
     public static class Runner
     {
-        public static IDayRunner CreateRunner(string? dayNamespace)
+        public static IDayRunner CreateRunner(Action<IServiceCollection> registerDays)
         {
+            ArgumentNullException.ThrowIfNull(registerDays);
             ServiceCollection services = new();
             services
-                .AddSingleton<IFileImporter, FileImporter>()
-                .AddSingleton<IScreenWriter, ScreenWriter>()
-                .AddSingleton<IDayRunner, DayRunner>();
+                .AddSingleton<IFileImporter>(_ => new FileImporter())
+                .AddSingleton<IScreenWriter>(_ => new ScreenWriter())
+                .AddSingleton<IDayRunner>(provider => new DayRunner(
+                    provider.GetServices<IDay>(), provider.GetRequiredService<IScreenWriter>()));
 
-            var days = Assembly
-                .GetEntryAssembly()?
-                .GetTypes()
-                .Where(p =>
-                typeof(IDay).IsAssignableFrom(p) &&
-                string.Equals(p.Namespace, dayNamespace) &&
-                !p.IsInterface &&
-                !p.IsAbstract);
-
-            if (days != null)
-            {
-                foreach (var day in days)
-                {
-                    services.AddSingleton(typeof(IDay), day);
-                }
-            }
+            registerDays(services);
 
             return services
                 .BuildServiceProvider()

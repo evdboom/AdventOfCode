@@ -13,17 +13,18 @@ namespace AdventOfCode.Shared.Days
 
         public DayRunner(IEnumerable<IDay> days, IScreenWriter writer)
         {
-            _days = days
-                .ToDictionary(day => day.DayNumber, day => day);
+            _days = days.ToDictionary(day => day.DayNumber, day => day);
             _writer = writer;
         }
-   
+
         public async Task Run()
-        {            
+        {
             bool running = true;
             while (running)
             {
-                _writer.WriteLine($"Which day would you like to process? ({_days.Keys.Min()}-{_days.Keys.Max()} use '{All}' for a complete run, or '{Loop}' to loop a single day)");
+                _writer.WriteLine(
+                    $"Which day would you like to process? ({_days.Keys.Min()}-{_days.Keys.Max()} use '{All}' for a complete run, or '{Loop}' to loop a single day)"
+                );
                 var selectedDay = 0;
                 var loopDay = 0;
                 while (selectedDay == 0)
@@ -36,24 +37,37 @@ namespace AdventOfCode.Shared.Days
                     else if (string.Equals(input, Loop, StringComparison.OrdinalIgnoreCase))
                     {
                         selectedDay = -1;
-                        _writer.WriteLine($"Enter a day (from {_days.Min(d => d.Key)} to {_days.Max(d => d.Key)}) to loop");
+                        _writer.WriteLine(
+                            $"Enter a day (from {_days.Min(d => d.Key)} to {_days.Max(d => d.Key)}) to loop"
+                        );
                         while (loopDay == 0)
                         {
                             input = _writer.ReadLine();
-                            if (int.TryParse(input, out int day) && day >= _days.Min(d => d.Key) && day <= _days.Max(d => d.Key))
+                            if (
+                                int.TryParse(input, out int day)
+                                && day >= _days.Min(d => d.Key)
+                                && day <= _days.Max(d => d.Key)
+                            )
                             {
                                 loopDay = day;
                             }
                             else
                             {
-                                _writer.WriteLine($"Enter a valid day (from {_days.Min(d => d.Key)} to {_days.Max(d => d.Key)})");
+                                _writer.WriteLine(
+                                    $"Enter a valid day (from {_days.Min(d => d.Key)} to {_days.Max(d => d.Key)})"
+                                );
                             }
                         }
-                        
                     }
-                    else if (!int.TryParse(input, out int day) || day < _days.Min(d => d.Key) || day > _days.Max(d => d.Key))
+                    else if (
+                        !int.TryParse(input, out int day)
+                        || day < _days.Min(d => d.Key)
+                        || day > _days.Max(d => d.Key)
+                    )
                     {
-                        _writer.WriteLine($"Enter a valid day (from {_days.Min(d => d.Key)} to {_days.Max(d => d.Key)})");
+                        _writer.WriteLine(
+                            $"Enter a valid day (from {_days.Min(d => d.Key)} to {_days.Max(d => d.Key)})"
+                        );
                     }
                     else
                     {
@@ -98,9 +112,7 @@ namespace AdventOfCode.Shared.Days
         async Task ProcessLoopAsync(int runs, int singleDay = 0)
         {
             var memory = GC.GetTotalMemory(true);
-            var days = singleDay == 0
-                ? _days.Values
-                : [_days[singleDay]];
+            var days = singleDay == 0 ? _days.Values : [_days[singleDay]];
             foreach (var day in days)
             {
                 await ProcessDayAsync(day, runs);
@@ -130,7 +142,7 @@ namespace AdventOfCode.Shared.Days
                 {
                     var (answer, duration) = await day.ProcessPartAsync(part);
                     answered = answer;
-                    durations.Add(duration);                    
+                    durations.Add(duration);
                     run = $"Day {day.DayNumber}, part {part}: run {i + 1}/{runs} completed";
                     _writer.Enable();
                     _writer.Write(run);
@@ -140,12 +152,15 @@ namespace AdventOfCode.Shared.Days
                 _writer.Write(new string(' ', run.Length));
                 _writer.SetStart();
                 _writer.Enable();
-                _writer.WriteLine($"The answer for day {day.DayNumber}, part {part} is: {answered}");
+                _writer.WriteLine(
+                    $"The answer for day {day.DayNumber}, part {part} is: {answered}"
+                );
 
                 var avg = Math.Round(durations.Average());
-                var message = runs > 1
-                    ? $"Processing took an average of {avg} ms over {runs} runs (min {durations.Min()} ms, max {durations.Max()} ms)"
-                    : $"Processing took {durations[0]} ms";
+                var message =
+                    runs > 1
+                        ? $"Processing took an average of {avg} µs over {runs} runs (min {durations.Min()} µs, max {durations.Max()} µs)"
+                        : $"Processing took {durations[0]} µs";
                 _writer.WriteLine(message);
             }
             catch (NotImplementedException)

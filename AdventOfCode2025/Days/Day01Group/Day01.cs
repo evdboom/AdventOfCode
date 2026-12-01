@@ -15,7 +15,7 @@ public class Day01(IFileImporter fileImporter) : Day(fileImporter)
                 (Dial: 50, TimesZero: 0L),
                 (acc, ticks) =>
                 {
-                    var newDial = acc.Dial + ticks % MaxDial;
+                    var newDial = (acc.Dial + ticks) % MaxDial;
 
                     if (newDial < 0)
                     {

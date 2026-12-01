@@ -15,7 +15,7 @@ namespace AdventOfCode.Shared.Days
             var result = await ProcessPartAsyncInternal(part);
             sw.Stop();
 
-            return (result, sw.ElapsedMilliseconds);
+            return (result, sw.Elapsed.Microseconds);
         }
 
         private async Task<long> ProcessPartAsyncInternal(Part part)
