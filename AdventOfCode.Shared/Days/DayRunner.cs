@@ -164,9 +164,9 @@ namespace AdventOfCode.Shared.Days
                     _writer.SetStart();
                     _writer.Disable();
                 }
+                _writer.Enable();
                 _writer.Write(new string(' ', run.Length));
                 _writer.SetStart();
-                _writer.Enable();
                 _writer.WriteLine(
                     $"The answer for day {day.DayNumber}, part {part} is: {answered}"
                 );
