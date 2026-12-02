@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using AdventOfCode.Shared.Testing;
+﻿using AdventOfCode.Shared.Testing;
 
 namespace AdventOfCode2026.Tests;
 
@@ -33,5 +30,21 @@ public class TestData : TestDataBase<TestData>
             "43",
             "76",
         ];
+    }
+
+    protected override string[] Day02()
+    {
+        return _testDataPart switch
+        {
+            "1_1" => ["obbvb"],
+            "1_2" => ["roygbv"],
+            "1_3" => ["vbgyor"],
+            "1_4" => ["vvvvvv"],
+            "2_1" => ["rybryb"],
+            "2_2" => ["vrvbvg"],
+            "2_3" => ["groovyyoyo"],
+            "2_4" => ["roygbvroygbvroygbv"],
+            _ => throw new NotImplementedException(),
+        };
     }
 }
