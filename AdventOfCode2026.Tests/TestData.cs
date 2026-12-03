@@ -47,4 +47,16 @@ public class TestData : TestDataBase<TestData>
             _ => throw new NotImplementedException(),
         };
     }
+
+    protected override string[] Day03()
+    {
+        return _testDataPart switch
+        {
+            "1_1" => ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"],
+            "1_2" => ["#...#..", ".......", "..#...#", ".......", "#...#..", ".......", "..#...#"],
+            "2_1" => ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"],
+            "2_2" => ["#######", "#######", "#######", "#######", "#######", "#######", "#######"],
+            _ => throw new NotImplementedException(),
+        };
+    }
 }

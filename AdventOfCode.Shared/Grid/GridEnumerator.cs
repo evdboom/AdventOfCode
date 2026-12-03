@@ -3,11 +3,11 @@ using System.Drawing;
 
 namespace AdventOfCode.Shared.Grid
 {
-    public class GridEnumerator<TValue>(Grid<TValue> grid) : IEnumerator<GridCell<TValue>>, IEnumerator
+    public class GridEnumerator<TValue>(Grid<TValue> grid) : IEnumerator<GridCell<TValue>>
     {
         private readonly Grid<TValue> _grid = grid;
 
-        private Point _currentPoint = new Point(-1, 0);
+        private Point _currentPoint = new(-1, 0);
 
         public GridCell<TValue> Current => _grid.GetCell(_currentPoint);
 
@@ -15,7 +15,7 @@ namespace AdventOfCode.Shared.Grid
 
         public void Dispose()
         {
-            
+            GC.SuppressFinalize(this);
         }
 
         public bool MoveNext()

@@ -1,16 +1,14 @@
 ﻿using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Text;
 
 namespace AdventOfCode.Shared.Grid
 {
-    public class Grid<TValue> : IEnumerable<GridCell<TValue>>
+    public class Grid<TValue>(int width, int height) : IEnumerable<GridCell<TValue>>
     {
-        private readonly TValue[,] _grid;
-        public Grid(int width, int height)
-        {
-            _grid = new TValue[width, height];
-        }
+        private readonly TValue[,] _grid = new TValue[width, height];
+
         public TValue this[int x, int y]
         {
             get => _grid[x, y];
@@ -30,6 +28,16 @@ namespace AdventOfCode.Shared.Grid
         public int MaxY => Height - 1;
 
         public GridCell<TValue> GetCell(Point point) => new(point, this[point]);
+
+        public bool TryGetCell(Point point, [NotNullWhen(true)] out GridCell<TValue>? cell)
+        {
+            cell =
+                point.X < 0 || point.X >= Width || point.Y < 0 || point.Y >= Height
+                    ? default
+                    : GetCell(point);
+
+            return cell is not null;
+        }
 
         public IEnumerator<GridCell<TValue>> GetEnumerator()
         {
@@ -61,7 +69,7 @@ namespace AdventOfCode.Shared.Grid
                 else
                 {
                     stringbuilder.Append(' ');
-                }                    
+                }
             }
             return stringbuilder.ToString();
         }
