@@ -1,5 +1,6 @@
 pub mod day_01;
 pub mod day_02;
+pub mod day_03;
 
 pub struct Day {
     pub part_one: fn(&[String]) -> Result<usize, String>,
@@ -15,6 +16,10 @@ pub fn get(day: u8) -> Result<Day, String> {
         2 => Ok(Day {
             part_one: day_02::part_one,
             part_two: day_02::part_two,
+        }),
+        3 => Ok(Day {
+            part_one: day_03::part_one,
+            part_two: day_03::part_two,
         }),
         _ if (1..=12).contains(&day) => Err(format!("Day {day:02} has not been added yet.")),
         _ => Err("Enter a day number between 1 and 12.".to_string()),
