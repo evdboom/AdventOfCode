@@ -292,6 +292,30 @@ impl<T> Grid<T> {
         }
     }
 
+    pub fn from_array(input: &[String], parser: fn(char) -> T) -> Self
+    where
+        T: Clone,
+    {
+        let mut grid = Vec::new();
+        let mut width = 0;
+
+        for line in input {
+            let row: Vec<T> = line.chars().map(|c| parser(c)).collect();
+
+            if width == 0 {
+                width = row.len();
+            }
+
+            grid.push(row);
+        }
+        let height = grid.len();
+        Grid {
+            grid,
+            width,
+            height,
+        }
+    }
+
     pub fn get(&self, point: &Point) -> Option<&T> {
         self.grid.get(point.y).and_then(|row| row.get(point.x))
     }
@@ -419,7 +443,7 @@ impl<T> Grid<T> {
         self.height - 1
     }
 
-    pub fn iter(&self) -> GridIterator<T> {
+    pub fn iter(&self) -> GridIterator<'_, T> {
         GridIterator {
             grid: self,
             current_point: Point { x: 0, y: 0 },
