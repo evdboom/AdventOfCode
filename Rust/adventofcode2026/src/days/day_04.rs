@@ -3,48 +3,39 @@ use std::collections::HashSet;
 pub fn part_one(input: &[String]) -> Result<usize, String> {
     let mut min_steps = 0;
     for line in input {
-        min_steps += calculate_shortest_sequence(line);
+        min_steps += calculate_shortest_sequence(line, 1);
     }
     Ok(min_steps)
 }
 
 pub fn part_two(input: &[String]) -> Result<usize, String> {
-    Ok(calculate_shortest_sequence(&input.join("")))
+    Ok(calculate_shortest_sequence(&input.join(""), 6))
 }
 
-fn calculate_shortest_sequence(sequence: &str) -> usize {
-    let chars = sequence.chars().collect::<Vec<char>>();
-    let min_size = chars.iter().filter(|c| **c != '?').collect::<HashSet<&char>>().len();
-    
-    if min_size < 2 {
-        return 1;
-    }    
+fn calculate_shortest_sequence(sequence: &str, min_size: usize) -> usize {
+    let chars = sequence.as_bytes();
+
     for i in min_size..sequence.len() {
         // split the string into substring of length i and check if all non '?' are in the same position on each substring
-        if chars.chunks(i).fold((true, vec!['?'; i]), |acc, chunk| {
-            if !acc.0 {
-                return acc;
-            }
-            let mut result = (true, acc.1.clone());
+        if chars.chunks(i).try_fold(vec![b'?'; i], |mut acc, chunk| {
             for (idx, c) in chunk.iter().enumerate() {
-                if *c == '?' {
+                if *c == b'?' {
                     continue;
                 }
 
-                if result.1[idx] == '?' {
-                    result.1[idx] = *c;
+                if acc[idx] == b'?' {
+                    acc[idx] = *c;
                     continue;
                 }
 
-                result.0 = result.1[idx] == *c;
-                if !result.0 {
-                    break;
-                }
+                if acc[idx] != *c {
+                    return None;
+                }                
             }
 
-            result
+            Some(acc)
 
-        }).0 {
+        }).is_some() {
             return i;            
         }
     }
