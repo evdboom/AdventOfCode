@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 pub fn part_one(input: &[String]) -> Result<usize, String> {
     let mut min_steps = 0;
     for line in input {
