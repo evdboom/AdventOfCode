@@ -149,4 +149,12 @@ mod tests {
         let expected = 4268; // Replace with the puzzle's example answer.
         assert_eq!(part_one(&input).unwrap(), expected);
     }
+
+    #[test]
+    fn part_two_example() {
+        let example = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+        let input: Vec<String> = example.lines().map(String::from).collect();
+        let expected = 35332647; // Replace with the puzzle's example answer.
+        assert_eq!(part_two(&input).unwrap(), expected);
+    }
 }
