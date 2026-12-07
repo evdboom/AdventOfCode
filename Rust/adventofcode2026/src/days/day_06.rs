@@ -11,7 +11,6 @@ pub fn part_one(input: &[String]) -> Result<usize, String> {
         .find(|(_, neighbors)| neighbors.len() == 2)
         .unwrap();
 
-
     let grid = map_grid(&nodes, size, corner, false);
 
     Ok(grid
