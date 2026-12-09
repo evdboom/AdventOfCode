@@ -292,6 +292,30 @@ impl<T> Grid<T> {
         }
     }
 
+    pub fn from_array_with_point(input: &[String], parser: fn(Point, char) -> T) -> Self
+    where
+        T: Clone,
+    {
+        let mut grid = Vec::new();
+        let mut width = 0;
+
+        for (y, line) in input.iter().enumerate() {
+            let row: Vec<T> = line.chars().enumerate().map(|(x, c)| parser(Point { x, y }, c)).collect();
+
+            if width == 0 {
+                width = row.len();
+            }
+
+            grid.push(row);
+        }
+        let height = grid.len();
+        Grid {
+            grid,
+            width,
+            height,
+        }
+    }
+
     pub fn from_array(input: &[String], parser: fn(char) -> T) -> Self
     where
         T: Clone,
