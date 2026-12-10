@@ -59,4 +59,17 @@ public class TestData : TestDataBase<TestData>
             _ => throw new NotImplementedException(),
         };
     }
+
+    protected override string[] Day04()
+    {
+        return
+        [            
+            "rgbrgbrgbr",
+            "?rv",
+            "o??v???y",
+            "??bg?v??",
+            "??b?????",
+            "???",         
+        ];
+    }
 }

@@ -46,5 +46,11 @@ namespace AdventOfCode2026.Tests
             protected override long ExpectedResultPartOne => 2;
             protected override long ExpectedResultPartTwo => 196;
         }
+
+        public class Day04Tests : TestDay<Day04, TestData>
+        {
+            protected override long ExpectedResultPartOne => 16;
+            protected override long ExpectedResultPartTwo => 16;
+        }
     }
 }
