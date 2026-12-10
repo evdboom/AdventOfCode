@@ -447,6 +447,59 @@ impl<T> Grid<T> {
             .collect()
     }
 
+    pub fn try_get_left(&self, point: &Point, f: fn(&T) -> bool) -> Option<Point> {
+        if let Some(left) = point.left() {
+            if let Some(value) = self.get(&left) {
+                if f(value) {
+                    return Some(left);
+                }
+            }
+        }
+        None
+    }
+
+    pub fn try_get_right(&self, point: &Point, f: fn(&T) -> bool) -> Option<Point> {
+        if let Some(right) = point.right() {
+            if let Some(value) = self.get(&right) {
+                if f(value) {
+                    return Some(right);
+                }
+            }
+        }
+        None
+    }
+
+    pub fn try_get_up(&self, point: &Point, f: fn(&T) -> bool) -> Option<Point> {
+        if let Some(up) = point.up() {
+            if let Some(value) = self.get(&up) {
+                if f(value) {
+                    return Some(up);
+                }
+            }
+        }
+        None
+    }
+
+    pub fn try_get_down(&self, point: &Point, f: fn(&T) -> bool) -> Option<Point> {
+        if let Some(down) = point.down() {
+            if let Some(value) = self.get(&down) {
+                if f(value) {
+                    return Some(down);
+                }
+            }
+        }
+        None
+    }
+
+    pub fn try_get_direction(&self, point: &Point, direction: &Direction, f: fn(&T) -> bool) -> Option<Point> {
+        match direction {
+            Direction::Left(_) => self.try_get_left(point, f),
+            Direction::Right(_) => self.try_get_right(point, f),
+            Direction::Up(_) => self.try_get_up(point, f),
+            Direction::Down(_) => self.try_get_down(point, f),
+        }
+    }
+
     pub fn width(&self) -> usize {
         self.width
     }
